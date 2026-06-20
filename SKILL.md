@@ -18,6 +18,12 @@ trigger_words:
   - 分析保险
   - insurance analysis
 agent_created: true
+metadata:
+  openclaw:
+    requires:
+      bins:
+        - python3
+      env: {}
 ---
 
 # 保险责任分析技能
@@ -38,8 +44,8 @@ agent_created: true
 
 判断用户提供的输入类型：
 
-- **图片** → 运行 `scripts/ocr_extract.py <image_path>` 提取文字。此脚本依次尝试 PaddleOCR（中文首选，自动安装）和 Tesseract（备选），输出提取的纯文本
-- **链接** → 运行 `scripts/web_scrape.py <url>` 抓取页面内容
+- **图片** → 运行 `{baseDir}/scripts/ocr_extract.py <image_path>` 提取文字。此脚本依次尝试 PaddleOCR（中文首选，自动安装）和 Tesseract（备选），输出提取的纯文本
+- **链接** → 运行 `{baseDir}/scripts/web_scrape.py <url>` 抓取页面内容
 - **文字** → 直接使用用户提供的文本
 
 如果图片/链接提取失败，提示用户手动复制粘贴文字。
@@ -174,7 +180,7 @@ agent_created: true
 }
 ```
 
-然后运行 `scripts/generate_report.py <json_file> -o <output.html>` 生成完整的交互式 HTML 可视化报告。
+然后运行 `{baseDir}/scripts/generate_report.py <json_file> -o <output.html>` 生成完整的交互式 HTML 可视化报告。
 
 ### 第七步：呈现报告
 
@@ -196,9 +202,9 @@ agent_created: true
 
 | 文件 | 用途 |
 |------|------|
-| `scripts/ocr_extract.py` | 图片 OCR 文字提取（PaddleOCR/Tesseract） |
-| `scripts/web_scrape.py` | 网页内容抓取 |
-| `scripts/generate_report.py` | HTML 可视化报告生成 |
+| `{baseDir}/scripts/ocr_extract.py` | 图片 OCR 文字提取（PaddleOCR/Tesseract） |
+| `{baseDir}/scripts/web_scrape.py` | 网页内容抓取 |
+| `{baseDir}/scripts/generate_report.py` | HTML 可视化报告生成 |
 | `references/analysis_framework.md` | 八维分析框架及评分标准 |
 | `references/insurance_terms.md` | 保险术语解释词典 |
 | `references/clause_patterns.md` | 关键条款正则提取模式 |
